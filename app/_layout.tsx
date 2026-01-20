@@ -1,12 +1,14 @@
+//layout.tsx
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { useEffect, useState } from 'react';
+import { StatusBar } from "expo-status-bar";
 
-import { useColorScheme } from '@/components/useColorScheme';
+import '../global.css';
+import { useColorScheme } from 'react-native';
 
 export {
   // Catch any errors thrown by the Layout component.
@@ -27,6 +29,10 @@ export default function RootLayout() {
     ...FontAwesome.font,
   });
 
+  // Primitive auth states
+  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isOnboarded, setIsOnboarded] = useState(true); // FOR NOW ALWAYS FALSE
+
   // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
     if (error) throw error;
@@ -42,17 +48,53 @@ export default function RootLayout() {
     return null;
   }
 
-  return <RootLayoutNav />;
+  return (
+    <>
+      {/* TRANSLUCENT STATUS BAR */}
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        style="auto"
+      />
+      <RootLayoutNav 
+        isAuthenticated={isAuthenticated}
+        isOnboarded={isOnboarded}
+      />
+    </>
+  );
 }
 
-function RootLayoutNav() {
+function RootLayoutNav({ isAuthenticated, isOnboarded }: { isAuthenticated: boolean; isOnboarded: boolean }) {
   const colorScheme = useColorScheme();
-
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+      <Stack screenOptions={{ headerShown: false }}>
+          {/* 1. Welcome */}
+          {!isOnboarded && (
+            <Stack.Screen
+              name="welcome"
+              options={{ headerShown: false }}
+            />
+          )}
+          {/* 2. Auth */}
+          {isOnboarded && !isAuthenticated && (
+            <Stack.Screen
+              name="(auth)/index"
+              options={{ headerShown: false }}
+            />
+          )}
+          {/* 3. Main App */}
+          {isOnboarded && isAuthenticated && (
+            <Stack.Screen
+              name="(tabs)"
+              options={{ headerShown: false }}
+            />
+          )}
+          {/* Modals */}
+          <Stack.Screen
+            name="modal"
+            options={{ presentation: 'modal' }}
+          />
       </Stack>
     </ThemeProvider>
   );
