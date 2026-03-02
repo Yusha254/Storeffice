@@ -73,6 +73,11 @@ export interface SpaceDescriptionProps {
   space: SpaceItem;
 }
 
+export interface StatsGridProps {
+  data: StatItem[];
+  showIcons?: boolean;
+}
+
 /*-----------------DATA TYPES-----------------*/
 
 export interface StatItem {

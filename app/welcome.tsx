@@ -1,6 +1,6 @@
 import React from 'react';
 import { Pressable } from 'react-native';
-import { View, Text } from '@/components/Themed';
+import { View, Text, Container } from '@/components/Themed';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 interface WelcomeScreenProps {
@@ -9,7 +9,7 @@ interface WelcomeScreenProps {
 
 export default function WelcomeScreen({ onAuth }: WelcomeScreenProps) {
   return (
-    <View
+    <Container
       className="flex-1"
       lightColor="#E8F5E9"
       darkColor="#0f1f14"
@@ -122,7 +122,7 @@ export default function WelcomeScreen({ onAuth }: WelcomeScreenProps) {
           </View>
         </Pressable>
       </View>
-    </View>
+    </Container>
   );
 }
 

@@ -1,4 +1,5 @@
 //layout.tsx
+//can we make this app only use light mode strictly for now
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
@@ -54,7 +55,7 @@ export default function RootLayout() {
       <StatusBar
         translucent
         backgroundColor="transparent"
-        style="auto"
+        style="dark"
       />
       <RootLayoutNav 
         isAuthenticated={isAuthenticated}
@@ -67,7 +68,7 @@ export default function RootLayout() {
 function RootLayoutNav({ isAuthenticated, isOnboarded }: { isAuthenticated: boolean; isOnboarded: boolean }) {
   const colorScheme = useColorScheme();
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
           {/* 1. Welcome */}
           {!isOnboarded && (

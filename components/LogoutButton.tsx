@@ -9,8 +9,9 @@ export default function LogoutButton() {
       <Card
         lightColor="#FEE2E2"
         darkColor="#450A0A"
-        className="flex-row items-center justify-center gap-3"
-        
+        className="flex-row items-center justify-center gap-3 border"
+        lightBorderColor="#ef444433"
+        darkBorderColor="#ef444433"
       >
         <MaterialIcons
           name="logout"

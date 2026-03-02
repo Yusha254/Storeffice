@@ -1,4 +1,4 @@
-import { View, ScrollView, Container } from "@/components/Themed";
+import { ScrollView, Container } from "@/components/Themed";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { featuredSpaces } from "@/data/sampleData";
 import SpaceHero from "@/components/SpaceHero";

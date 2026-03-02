@@ -8,18 +8,19 @@ export function FilterPill({ active, label, icon, onPress }: FilterPillProps) {
     <Pressable
       onPress={onPress}
       className={`
-        px-4 py-2 rounded-xl flex-row items-center gap-2
-        ${active 
-          ? "bg-primary" 
-          : "bg-muted"
+        px-4 py-2 rounded-xl flex-row items-center gap-2 border
+        ${active
+          ? "bg-primary border-primary"
+          : "bg-card border-border"
         }
       `}
     >
       {icon}
       <Text
         className={`
-          ${active 
-            ? "text-primary-foreground" 
+          font-medium
+          ${active
+            ? "text-primary-foreground"
             : "text-foreground"
           }
         `}

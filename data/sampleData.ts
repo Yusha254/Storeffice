@@ -7,9 +7,9 @@ export const customerStats: StatItem[] = [
 ];
 
 export const customerAnalytics: StatItem[] = [
-  { label: "Orders", value: "24", icon: "building" },
-  { label: "Bookings", value: "12", icon: "money" }, // or "usd"
-  { label: "Reviews", value: "8", icon: "magic" },    // "magic" is closest to sparkles
+  { label: "Orders", value: "24" },
+  { label: "Bookings", value: "12" },
+  { label: "Reviews", value: "8" },
 ];
 
 export const quickActions: StatItem[] = [
@@ -112,3 +112,110 @@ export const featuredSpaces: SpaceItem[] = [
 ];
 
 
+
+export const recentActivity = [
+  {
+    id: 1,
+    title: "Space Booked",
+    description: "Premium Retail Shelf Space",
+    date: "2 hours ago",
+    icon: "calendar",
+    type: "booking",
+  },
+  {
+    id: 2,
+    title: "Order Received",
+    description: "Order #12345 from John Doe",
+    date: "5 hours ago",
+    icon: "shopping-cart",
+    type: "order",
+  },
+  {
+    id: 3,
+    title: "New Message",
+    description: "Message from Office Owner regarding...",
+    date: "1 day ago",
+    icon: "message-square",
+    type: "message",
+  },
+  {
+    id: 4,
+    title: "Payment Successful",
+    description: "Payment for Monthly Rent",
+    date: "2 days ago",
+    icon: "credit-card",
+    type: "payment",
+  },
+];
+
+export const myBookings = [
+  {
+    id: 1,
+    spaceName: "Premium Retail Shelf Space",
+    location: "Westlands, Nairobi",
+    date: "Oct 12, 2023",
+    status: "Active",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1080&q=80",
+    price: "KSh 45,000",
+  },
+  {
+    id: 2,
+    spaceName: "Modern Office Space",
+    location: "Kilimani, Nairobi",
+    date: "Sep 20, 2023",
+    status: "Completed",
+    image: "https://images.unsplash.com/photo-1718220216044-006f43e3a9b1?auto=format&fit=crop&w=1080&q=80",
+    price: "KSh 250,000",
+  }
+];
+
+export const myOrders = [
+  {
+    id: "ORD-2023-001",
+    date: "Oct 15, 2023",
+    items: 3,
+    total: "KSh 12,500",
+    status: "Delivered",
+  },
+  {
+    id: "ORD-2023-002",
+    date: "Oct 10, 2023",
+    items: 1,
+    total: "KSh 4,500",
+    status: "Processing",
+  }
+];
+
+export const paymentMethods = [
+  {
+    id: 1,
+    type: "M-Pesa",
+    details: "0712 *** *** 89",
+    isDefault: true,
+    icon: "smartphone",
+  },
+  {
+    id: 2,
+    type: "Visa",
+    details: "**** **** **** 4567",
+    isDefault: false,
+    icon: "credit-card",
+  }
+];
+
+export const notifications = [
+  {
+    id: 1,
+    title: "Booking Confirmed",
+    message: "Your booking for Premium Retail Shelf Space has been confirmed.",
+    time: "2 hours ago",
+    read: false,
+  },
+  {
+    id: 2,
+    title: "New Offer",
+    message: "Get 20% off on your next booking!",
+    time: "1 day ago",
+    read: true,
+  }
+];
